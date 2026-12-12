@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Digital Library System",
+  "short_name": "Digital Library",
+  "description": "Digital library for students, lecturers and librarians.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f8fc",
+  "theme_color": "#142b4a",
+  "icons": [
+    {
+      "src": "./app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

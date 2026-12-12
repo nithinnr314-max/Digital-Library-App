@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#142b4a">
+  <meta name="description" content="Digital Library System for students, lecturers and librarians.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="app-icon.svg">
+  <title>Digital Library System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" onclick="showPage('welcome');return false;"><span class="brand-mark">DL</span><span>Digital<span class="brand-light">Library</span></span></a>
+    <nav id="topNav" class="top-nav">
+      <button class="nav-link" onclick="showPage('welcome')">Home</button>
+      <button class="nav-link" onclick="showPage('register')">Register</button>
+      <button class="nav-link nav-login" onclick="showPage('login')">Login</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="welcomePage" class="page welcome-page">
+      <div class="hero-copy">
+        <span class="eyebrow">YOUR KNOWLEDGE, ONE CLICK AWAY</span>
+        <h1>Discover. Read.<br><span>Grow with knowledge.</span></h1>
+        <p>A smarter digital library for students, lecturers and librarians. Explore books, request resources and manage your reading journey in one place.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="showPage('register')">Create an account <span>→</span></button>
+          <button class="btn btn-outline" onclick="showPage('login')">Sign in</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>24/7</strong><small>Library access</small></div>
+          <div><strong>3 roles</strong><small>One platform</small></div>
+          <div><strong>Smart</strong><small>Book tracking</small></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="book-stack"><div class="book book-one"></div><div class="book book-two"></div><div class="book book-three"></div><div class="open-book">✦</div></div>
+        <div class="floating-note note-top">📚 &nbsp; Find your next read</div>
+        <div class="floating-note note-bottom">✓ &nbsp; Track issued books</div>
+      </div>
+      <div class="feature-strip">
+        <article><span>⌕</span><h3>Easy discovery</h3><p>Search by book title or author.</p></article>
+        <article><span>▣</span><h3>Book requests</h3><p>Request books and track status.</p></article>
+        <article><span>◷</span><h3>Due-date tracking</h3><p>See issue dates, due dates and fines.</p></article>
+      </div>
+    </section>
+
+    <section id="registerPage" class="page auth-page hidden">
+      <div class="auth-intro"><span class="eyebrow">JOIN THE LIBRARY</span><h1>Create your account</h1><p>Choose your role and enter the details below to register.</p>
+        <div class="side-points"><p>✓ Personal library dashboard</p><p>✓ Search and request books</p><p>✓ Track your borrowing history</p></div>
+      </div>
+      <div class="form-card">
+        <div class="form-heading"><h2>Registration</h2><p>All fields marked with * are required.</p></div>
+        <label class="field-label" for="regRole">Register as</label>
+        <select id="regRole" class="control" onchange="renderRegistrationFields()">
+          <option value="student">Student</option><option value="lecturer">Lecturer</option><option value="librarian">Librarian</option>
+        </select>
+        <form id="registrationForm" onsubmit="registerUser(event)">
+          <div id="roleFields" class="form-grid"></div>
+          <div class="form-grid two">
+            <div class="field"><label>Email ID *</label><input class="control" type="email" id="regEmail" required placeholder="name@example.com"></div>
+            <div class="field"><label>Password *</label><input class="control" type="password" id="regPassword" required minlength="6" placeholder="Minimum 6 characters"></div>
+            <div class="field"><label>Confirm password *</label><input class="control" type="password" id="regConfirm" required minlength="6" placeholder="Re-enter password"></div>
+          </div>
+          <p id="registerMessage" class="message" aria-live="polite"></p>
+          <button class="btn btn-primary full" type="submit">Create account <span>→</span></button>
+        </form>
+        <p class="switch-auth">Already registered? <a href="#" onclick="showPage('login');return false;">Login here</a></p>
+      </div>
+    </section>
+
+    <section id="loginPage" class="page auth-page hidden">
+      <div class="auth-intro"><span class="eyebrow">WELCOME BACK</span><h1>Your library is waiting.</h1><p>Sign in to explore resources, manage requests and continue learning.</p>
+        <div class="side-points"><p>✓ One login for all user roles</p><p>✓ Personalised dashboard</p><p>✓ Quick access to library services</p></div>
+      </div>
+      <div class="form-card login-card">
+        <div class="form-heading"><h2>Login</h2><p>Your registered email is filled in automatically. Enter your password to continue.</p></div>
+        <form onsubmit="loginUser(event)">
+          <div class="field"><label>Email ID</label><input class="control" id="loginEmail" type="email" autocomplete="username" required placeholder="name@example.com"></div>
+          <div class="field"><label>Password</label><input class="control" id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter your password"></div>
+          <div class="forgot-row"><a href="#" onclick="forgotPassword();return false;">Forgot password?</a></div>
+          <p id="loginMessage" class="message" aria-live="polite"></p>
+          <button class="btn btn-primary full" type="submit">Login <span>→</span></button>
+        </form>
+        <p class="switch-auth">New to the library? <a href="#" onclick="showPage('register');return false;">Register here</a></p>
+      </div>
+    </section>
+
+    <section id="dashboardPage" class="page dashboard-page hidden">
+      <div class="dashboard-header">
+        <div><span class="eyebrow" id="dashboardRole">LIBRARY PORTAL</span><h1 id="dashboardGreeting">Welcome</h1><p id="dashboardSubtitle">Explore your library.</p></div>
+        <div class="dashboard-tools"><button class="btn btn-outline" onclick="toggleProfile()">♙ My Profile</button><button class="btn btn-outline logout-btn" onclick="logout()">Log out ↗</button></div>
+      </div>
+      <div id="profilePanel" class="hidden"></div>
+      <div id="dashboardContent"></div>
+    </section>
+  </main>
+  <footer><span>© 2025 Digital Library System</span><span>Learn without limits.</span></footer>
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
